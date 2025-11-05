@@ -33,14 +33,13 @@ if (!empty($_POST)) {
     }
 
 
-
     if (empty($error)) {
       try {
         if ($user->createUser()) {
           $userData = $user->getUserByEmail();
           if ($userData) {
             $_SESSION['id'] = $userData->id;
-            redirectTo('book');
+            redirectTo('bookList');
           } else {
             $error['global'] = 'Inscription réussie : vous pouvez vous connecté';
           }
@@ -52,10 +51,33 @@ if (!empty($_POST)) {
       }
     }
   } else if (isset($_POST['login'])) {
-    # code...
+    try {
+      $user->setEmail($_POST['login_email']);
+    } catch (\Exception $e) {
+      $error['loginEmail'] = $e->getMessage();
+    }
+
+    try {
+      $user->setPassword($_POST['login_password']);
+    } catch (\Exception $e) {
+      $error['loginPassword'] = $e->getMessage();
+    }
+    if (empty($error)) {
+      try {
+        $userData = $user->getUserByEmail();
+        var_dump($userData);
+        if ($userData) {
+          $_SESSION['id'] = $userData->id;
+          redirectTo('bookList');
+        } else {
+          $error['global'] = 'Veuillez réessayer plus tard';
+        }
+      } catch (\Exception $e) {
+        $error['email'] = $e->getMessage();
+      }
+    }
   }
 }
-
 render('index', false, [
   'error' => $error
 ]);

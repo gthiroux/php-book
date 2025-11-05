@@ -38,10 +38,10 @@
 <h1>Connexion</h1>
 <form>
 	<label for="email">Email</label>
-	<input id="email" type="email" name="login_email" placeholder="Email" required>
+	<input id="emailLogin" type="email" name="login_email" placeholder="Email" required>
 	<label for="password">Mot de passe</label>
-	<input id="password" type="password" name="login_password" placeholder="Mot de passe" required>
-	<button name="login" type="submit">Créer un compte</button>
+	<input id="passwordLogin" type="password" name="login_password" placeholder="Mot de passe" required>
+	<button name="login" type="submit">Connexion</button>
 </form>
 
 <?php render('default', true, [
